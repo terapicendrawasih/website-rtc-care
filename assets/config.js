@@ -8,12 +8,12 @@ window.RTC_CONFIG = {
 
   // Nomor WhatsApp klinik, hanya angka, format 62 (contoh: 6281234567890)
   waNumber: '6285880194949',
-  waTampil: '[0858-8019-4949]',
+  waTampil: '0858-8019-4949',
   waSapaan: 'Halo RTC CARE, saya ingin berkonsultasi tentang terapi untuk anak saya.',
 
-  alamat: '[Puri Pelican PLC 03/19, Sukamantri, Pasar kemis, Kabupaten Tangerang]',
+  alamat: 'Puri Pelican PLC 03/19, Sukamantri, Pasar kemis, Kabupaten Tangerang',
   fasilitas: 'Ruang tunggu dan ruang tindakan yang nyaman dilengkapi dengan AC',                       // kosongkan jika tidak ada info fasilitas
-  jamKerja: 'Senin – Minggu: [08.00 am–12.00 pm]',
+  jamKerja: 'Senin – Minggu: 08.00 am–12.00 pm',
   jamLibur: '',                        // kosongkan bila buka setiap hari (Senin–Minggu)
   mapUrl: 'https://maps.app.goo.gl/F1QXUJKTmTJumi426',                          // tautan Google Maps lokasi klinik
 
