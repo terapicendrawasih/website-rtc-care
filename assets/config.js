@@ -13,7 +13,7 @@ window.RTC_CONFIG = {
 
   alamat: '[Puri Pelican PLC 03/19, Sukamantri, Pasar kemis, Kabupaten Tangerang]',
   fasilitas: 'Ruang tunggu dan ruang tindakan yang nyaman dilengkapi dengan AC',                       // kosongkan jika tidak ada info fasilitas
-  jamKerja: 'Senin – Minggu: [ISI jam operasional]',
+  jamKerja: 'Senin – Minggu: [08.00 am–12.00 pm]',
   jamLibur: '',                        // kosongkan bila buka setiap hari (Senin–Minggu)
   mapUrl: 'https://maps.app.goo.gl/F1QXUJKTmTJumi426',                          // tautan Google Maps lokasi klinik
 
