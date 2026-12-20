@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RTC CARE — Klinik Terapi Anak &amp; Dewasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<meta content="RTC CARE, klinik terapi anak dan dewasa: Terapi Wicara, Sensori Integrasi, dan Okupasi Terapi. Buat janji temu atau konsultasi via WhatsApp." name="description"/>
+<meta content="#0F766E" name="theme-color"/>
+<meta content="RTC CARE — Klinik Terapi Anak &amp; Dewasa" property="og:title"/>
+<meta content="Terapi Wicara, Sensori Integrasi, dan Okupasi Terapi untuk anak dan dewasa dalam suasana hangat dan tenang." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="assets/style.css" rel="stylesheet"/>
+<script defer="" src="assets/config.js"></script>
+<script defer="" src="assets/app.js"></script></head>
+<body class="bg-background text-text-primary font-body antialiased selection:bg-primary-soft selection:text-primary-dark"><a class="skip-link" href="#konten">Lewati ke konten utama</a>
+<!-- Toast Notification Container -->
+<div aria-live="polite" class="fixed top-20 right-6 z-50 flex flex-col gap-gutter-sm max-w-sm w-full pointer-events-none" id="toast-container"></div>
+<!-- 1. Sticky White Navbar (72px) -->
+<header class="sticky top-0 z-40 h-[72px] bg-surface border-b border-border-subtle">
+<div class="max-w-[1280px] mx-auto h-full px-gutter-lg flex items-center justify-between gap-gutter-lg">
+<!-- Logo Left -->
+<a class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#beranda">
+<span class="w-10 h-10 rounded-full bg-primary-soft flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path>
+<path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path>
+<path d="M5 21h14"></path></svg>
+</span>
+<span class="font-headline text-headline-sm text-primary-dark tracking-tight">RTC CARE</span>
+</a>
+<!-- Menu Center -->
+<nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-xl">
+<a class="font-label text-label-md text-primary font-bold focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#beranda">Beranda</a>
+<a class="font-label text-label-md text-text-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#tentang">Tentang Kami</a>
+<a class="font-label text-label-md text-text-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#layanan">Layanan</a>
+<a class="font-label text-label-md text-text-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#galeri">Galeri</a>
+<a class="font-label text-label-md text-text-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#artikel">Artikel</a>
+<a class="font-label text-label-md text-text-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#kontak">Kontak</a>
+</nav>
+<!-- Outlined Teal Button Right -->
+<div class="flex items-center gap-gutter-sm">
+<a class="hidden sm:inline-flex items-center justify-center gap-gutter-sm h-[44px] px-gutter-lg rounded-full border-2 border-primary bg-surface text-primary font-headline hover:bg-primary-soft transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#kontak">
+<span>Hubungi Kami</span>
+</a>
+<button aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-border-subtle bg-surface text-primary-dark hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="mobile-menu-open" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16"></path>
+<path d="M4 12h16"></path>
+<path d="M4 19h16"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-50 lg:hidden" hidden="" id="mobile-drawer">
+<div class="fixed inset-0 bg-primary-dark/40" id="mobile-drawer-backdrop"></div>
+<aside class="fixed top-0 right-0 bottom-0 w-72 bg-surface p-gutter-lg flex flex-col justify-between shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<div class="flex flex-col gap-gutter-lg">
+<div class="flex items-center justify-between">
+<span class="font-headline text-headline-sm text-primary-dark">RTC CARE</span>
+<button aria-label="Tutup menu" class="w-10 h-10 rounded-full bg-primary-soft text-primary-dark flex items-center justify-center focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="mobile-menu-close" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path></svg>
+</button>
+</div>
+<nav class="flex flex-col gap-gutter-md">
+<a class="mobile-nav-link font-label text-label-lg text-primary py-1" href="#beranda">Beranda</a>
+<a class="mobile-nav-link font-label text-label-lg text-text-primary py-1" href="#tentang">Tentang Kami</a>
+<a class="mobile-nav-link font-label text-label-lg text-text-primary py-1" href="#layanan">Layanan</a>
+<a class="mobile-nav-link font-label text-label-lg text-text-primary py-1" href="#galeri">Galeri</a>
+<a class="mobile-nav-link font-label text-label-lg text-text-primary py-1" href="#artikel">Artikel</a>
+<a class="mobile-nav-link font-label text-label-lg text-text-primary py-1" href="#kontak">Kontak</a>
+</nav>
+</div>
+<a class="mobile-nav-link inline-flex items-center justify-center gap-gutter-sm h-[48px] px-gutter-lg rounded-full bg-accent text-on-accent font-headline" href="#kontak">
+<span>Buat Janji Temu</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</aside>
+</div>
+<main class="min-h-[1024px] pb-24 lg:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen" id="konten">
+<!-- 2. Hero Section -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pt-gutter-2xl pb-section-mobile lg:pb-section-desktop" id="beranda">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+<!-- Left Copy -->
+<div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+<div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-on-primary-soft">
+<svg aria-hidden="true" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+<path d="M20 2v4"></path>
+<path d="M22 4h-4"></path>
+<circle cx="4" cy="20" r="2"></circle></svg>
+<span class="font-label text-label-md">Klinik Terapi Anak &amp; Dewasa</span>
+</div>
+<h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary-dark text-balance">Setiap Langkah Kecil Anda Berarti</h1>
+<p class="font-body text-body-lg text-text-muted max-w-prose text-pretty">
+            Kami mendampingi pasien anak dan dewasa dengan Terapi Wicara, Sensori Integrasi, dan Okupasi Terapi dalam suasana hangat, tenang, dan penuh empati—agar pasien dan keluarga merasa terbimbing di setiap tahap.
+          </p>
+<div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[52px] px-gutter-xl rounded-full bg-accent text-on-accent font-headline shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:opacity-95 hover:-translate-y-0.5 transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring focus-visible:ring-offset-2" href="#kontak">
+<span>Buat Janji Temu</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[52px] px-gutter-xl rounded-full bg-whatsapp text-on-whatsapp font-headline shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:opacity-95 hover:-translate-y-0.5 transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring focus-visible:ring-offset-2" data-wa="" href="#" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span>Chat WhatsApp</span>
+</a>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm">
+<span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-text-muted">
+<svg aria-hidden="true" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+<path d="m9 12 2 2 4-4"></path></svg>
+<span>Terapis Tersertifikasi</span>
+</span>
+<span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-text-muted">
+<svg aria-hidden="true" class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+<span>Pendekatan Personal</span>
+</span>
+</div>
+</div>
+<!-- Right Dual-Row Opposite Scrolling Portrait Gallery + Pause Button -->
+<div class="lg:col-span-6 relative">
+<div class="relative h-[480px] overflow-hidden rounded-2xl bg-primary-soft/60 p-gutter-md" id="hero-marquee">
+<div class="grid grid-cols-2 gap-gutter-md h-full">
+<!-- Column 1: Scrolling Up -->
+<div class="overflow-hidden h-full">
+<div class="animate-marquee-up flex flex-col gap-gutter-md">
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Sesi Terapi Wicara bersama anak di RTC CARE" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Anak berlatih motorik halus bersama terapis okupasi" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Sesi Terapi Wicara bersama anak di RTC CARE" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Anak berlatih motorik halus bersama terapis okupasi" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+</div>
+<!-- Column 2: Scrolling Down -->
+<div class="overflow-hidden h-full">
+<div class="animate-marquee-down flex flex-col gap-gutter-md">
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Anak bermain ayunan terapi Sensori Integrasi" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Konsultasi hangat orang tua dengan terapis" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Anak bermain ayunan terapi Sensori Integrasi" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Konsultasi hangat orang tua dengan terapis" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+</div>
+</div>
+<!-- Pause / Play Button -->
+<button aria-label="Jeda animasi galeri foto" aria-pressed="false" class="absolute bottom-gutter-md right-gutter-md z-10 inline-flex items-center gap-gutter-xs h-10 px-gutter-md rounded-full bg-surface border border-border-subtle text-primary-dark shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:bg-primary-soft transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="marquee-toggle" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="1" width="5" x="14" y="3"></rect>
+<rect height="18" rx="1" width="5" x="5" y="3"></rect></svg>
+<span class="font-label text-label-sm" id="marquee-label">Jeda Foto</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Feature Cards (3 White Elevated Cards) -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+<article class="h-full bg-surface rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-service-speech flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect>
+<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+<path d="m9 14 2 2 4-4"></path></svg>
+</div>
+<h2 class="font-headline text-headline-sm text-text-primary">Rencana Terapi Personal</h2>
+<p class="font-body text-body-md text-text-muted">Setiap pasien memiliki kekuatan dan kebutuhan berbeda. Program disusun khusus sesuai hasil asesmen awal dan target pasien serta keluarga.</p>
+</article>
+<article class="h-full bg-surface rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-service-assessment flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+<path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+</div>
+<h2 class="font-headline text-headline-sm text-text-primary">Ruang Aman &amp; Tenang</h2>
+<p class="font-body text-body-md text-text-muted">Dirancang dengan suasana yang tenang agar pasien merasa nyaman sejak kunjungan pertama.</p>
+</article>
+<article class="h-full bg-surface rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-service-parent-ed flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path>
+<circle cx="12" cy="8" r="6"></circle></svg>
+</div>
+<h2 class="font-headline text-headline-sm text-text-primary">Terapis Berpengalaman</h2>
+<p class="font-body text-body-md text-text-muted">Tim terapis wicara, sensorik, dan okupasi berlisensi yang rutin berdiskusi terbuka dengan pasien dan keluarga setelah setiap sesi.</p>
+</article>
+</div>
+</section>
+<!-- 4. Story Section with Collage & Counters -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" id="tentang">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+<!-- Photo Collage Left -->
+<div class="lg:col-span-6 grid grid-cols-12 gap-gutter-md items-center">
+<div class="col-span-7">
+<img alt="" class="w-full aspect-[4/3] object-cover rounded-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Ruang terapi anak yang hangat dan tenang di RTC CARE" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+<div class="col-span-5">
+<img alt="" class="w-full aspect-[2/3] object-cover rounded-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Diskusi terapis dan orang tua" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+</div>
+<!-- Text & Counters Right -->
+<div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+<span class="font-label text-label-md text-primary">Tentang RTC CARE</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark text-balance">Pendampingan yang Memahami Kecemasan Keluarga</h2>
+<p class="font-body text-body-md text-text-muted text-pretty">
+            Kami percaya terapi bukan sekadar latihan di ruang klinik, melainkan kerja sama hangat antara terapis, pasien, dan keluarga di rumah.
+          </p>
+<ul class="flex flex-col gap-gutter-sm">
+<li class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="m16 9-5.5 5.5L8 12"></path></svg>
+<span class="font-body text-body-md text-text-primary">Laporan perkembangan tertulis dan panduan latihan ringan di rumah</span>
+</li>
+<li class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="m16 9-5.5 5.5L8 12"></path></svg>
+<span class="font-body text-body-md text-text-primary">Komunikasi langsung antar-disiplin (TW, SI, dan OT) dalam satu atap</span>
+</li>
+<li class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="m16 9-5.5 5.5L8 12"></path></svg>
+<span class="font-body text-body-md text-text-primary">Jadwal fleksibel untuk kenyamanan pasien dan keluarga</span>
+</li>
+</ul>
+<div class="grid grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-border-subtle">
+<div data-cfg-group="statAnak">
+<p class="font-display text-display-lg-mobile lg:text-display-lg text-primary tabular-nums" data-cfg="statAnak"></p>
+<p class="font-label text-label-md text-text-muted mt-1">Pasien Terbantu</p>
+</div>
+<div data-cfg-group="statTahun">
+<p class="font-display text-display-lg-mobile lg:text-display-lg text-primary tabular-nums" data-cfg="statTahun"></p>
+<p class="font-label text-label-md text-text-muted mt-1">Tahun Pengalaman</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Therapy Cards (3 Main Pastel + 2 Smaller Support Cards) -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" id="layanan">
+<div class="max-w-2xl mb-gutter-xl">
+<span class="font-label text-label-md text-primary">Layanan Kami</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs text-balance">Terapi yang Jelas &amp; Terarah untuk Buah Hati</h2>
+<p class="font-body text-body-md text-text-muted mt-gutter-sm text-pretty">Setiap layanan dijelaskan dengan bahasa sehari-hari agar Anda memahami tujuan dan manfaatnya.</p>
+</div>
+<!-- 3 Large Pastel Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch mb-gutter-lg">
+<!-- Speech Therapy (Sky) -->
+<article class="h-full bg-service-speech rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path>
+<path d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"></path></svg>
+</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-service-speech">Terapi Wicara (TW)</h3>
+<p class="font-label text-label-sm text-primary mt-1">Komunikasi &amp; Bahasa</p>
+</div>
+<p class="font-body text-body-md text-text-muted">Membantu pasien memahami kata, menyusun kalimat, melatih artikulasi, serta berkomunikasi lebih percaya diri.</p>
+</div>
+<footer>
+<a class="inline-flex items-center gap-gutter-xs font-headline text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#kontak">
+<span>Selengkapnya</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</footer>
+</article>
+<!-- Sensory Integration (Lilac) -->
+<article class="h-full bg-service-sensory rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+<path d="M20 2v4"></path>
+<path d="M22 4h-4"></path>
+<circle cx="4" cy="20" r="2"></circle></svg>
+</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-service-sensory">Sensori Integrasi (SI)</h3>
+<p class="font-label text-label-sm text-primary mt-1">Keseimbangan &amp; Fokus</p>
+</div>
+<p class="font-body text-body-md text-text-muted">Melatih otak memproses rangsangan suara, sentuhan, dan gerak agar lebih tenang, fokus, dan nyaman beraktivitas.</p>
+</div>
+<footer>
+<a class="inline-flex items-center gap-gutter-xs font-headline text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#kontak">
+<span>Selengkapnya</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</footer>
+</article>
+<!-- Occupational Therapy (Peach) -->
+<article class="h-full bg-service-occupational rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"></path>
+<path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"></path>
+<path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"></path>
+<path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+</div>
+<div>
+<h3 class="font-headline text-headline-sm text-on-service-occupational">Okupasi Terapi (OT)</h3>
+<p class="font-label text-label-sm text-primary mt-1">Motorik &amp; Kemandirian</p>
+</div>
+<p class="font-body text-body-md text-text-muted">Menguatkan keterampilan motorik halus dan koordinasi untuk kegiatan sehari-hari seperti memegang pensil, makan, dan berpakaian.</p>
+</div>
+<footer>
+<a class="inline-flex items-center gap-gutter-xs font-headline text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#kontak">
+<span>Selengkapnya</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</footer>
+</article>
+</div>
+<!-- 2 Smaller Cards (Mint Assessment + Butter Parent Education) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+<article class="h-full bg-service-assessment rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex items-center gap-gutter-lg">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary shrink-0">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11 2v2"></path>
+<path d="M5 2v2"></path>
+<path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path>
+<path d="M8 15a6 6 0 0 0 12 0v-3"></path>
+<circle cx="20" cy="10" r="2"></circle></svg>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h3 class="font-headline text-title-md text-on-service-assessment">Asesmen &amp; Konsultasi Awal</h3>
+<p class="font-body text-body-sm text-text-muted">Asesmen menyeluruh 45 menit untuk memetakan kebutuhan pasien sebelum memulai sesi terapi.</p>
+</div>
+</article>
+<article class="h-full bg-service-parent-ed rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex items-center gap-gutter-lg">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary shrink-0">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+<path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+<path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+<circle cx="9" cy="7" r="4"></circle></svg>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h3 class="font-headline text-title-md text-on-service-parent-ed">Edukasi Keluarga</h3>
+<p class="font-body text-body-sm text-text-muted">Sesi pendampingan praktis agar ayah dan bunda percaya diri melatih stimulasi di rumah.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- 6. Dark Teal Banner (#134E4A rounded 32px) -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="bg-primary-dark text-on-primary-dark rounded-2xl p-gutter-xl lg:p-gutter-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<div class="flex flex-col gap-gutter-sm max-w-2xl">
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary-dark text-balance">Belajar. Tumbuh. Berkembang Bersama</h2>
+<p class="font-body text-body-lg text-primary-soft text-pretty">Jadwalkan sesi asesmen awal yang nyaman bersama terapis kami minggu ini.</p>
+</div>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[52px] px-gutter-xl rounded-full bg-accent text-on-accent font-headline shrink-0 hover:opacity-95 hover:-translate-y-0.5 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" href="#kontak">
+<span>Buat Janji Temu</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+</section>
+<!-- 7. Process Steps (4 Numbered Steps with Yellow Circles & Dashed Connector) -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="text-center max-w-2xl mx-auto mb-gutter-2xl">
+<span class="font-label text-label-md text-primary">Alur Terapi</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs">Empat Langkah Memulai Bersama Kami</h2>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+<!-- Dashed Connector Line on Desktop -->
+<div aria-hidden="true" class="hidden lg:block absolute top-8 left-[12%] right-[12%] border-t-2 border-dashed border-border-subtle z-0"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-gutter-md bg-surface rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<span class="w-14 h-14 rounded-full bg-accent text-on-accent font-headline text-headline-sm flex items-center justify-center shadow-[0_8px_24px_rgba(19,78,74,0.10)]">1</span>
+<h3 class="font-headline text-title-md text-text-primary">Konsultasi &amp; Asesmen</h3>
+<p class="font-body text-body-sm text-text-muted">Pasien dan keluarga bercerita, lalu terapis mengamati dan menilai secara alami tanpa tekanan.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-gutter-md bg-surface rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<span class="w-14 h-14 rounded-full bg-accent text-on-accent font-headline text-headline-sm flex items-center justify-center shadow-[0_8px_24px_rgba(19,78,74,0.10)]">2</span>
+<h3 class="font-headline text-title-md text-text-primary">Rencana Terapi Personal</h3>
+<p class="font-body text-body-sm text-text-muted">Menentukan jenis terapi, frekuensi sesi, dan target jangka pendek yang realistis.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-gutter-md bg-surface rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<span class="w-14 h-14 rounded-full bg-accent text-on-accent font-headline text-headline-sm flex items-center justify-center shadow-[0_8px_24px_rgba(19,78,74,0.10)]">3</span>
+<h3 class="font-headline text-title-md text-text-primary">Sesi Terapi Rutin</h3>
+<p class="font-body text-body-sm text-text-muted">Sesi 45 menit yang menyenangkan, terstruktur, dan disesuaikan dengan kondisi dan energi pasien.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center gap-gutter-md bg-surface rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<span class="w-14 h-14 rounded-full bg-accent text-on-accent font-headline text-headline-sm flex items-center justify-center shadow-[0_8px_24px_rgba(19,78,74,0.10)]">4</span>
+<h3 class="font-headline text-title-md text-text-primary">Evaluasi &amp; Edukasi</h3>
+<p class="font-body text-body-sm text-text-muted">Pemantauan berkala dan panduan stimulasi sederhana untuk diteruskan di rumah.</p>
+</div>
+</div>
+</section>
+<!-- 8. Early Signs Checklist Card -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="bg-surface rounded-2xl p-gutter-xl lg:p-gutter-2xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<div class="lg:col-span-5 flex flex-col gap-gutter-md">
+<span class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-status-info-bg text-status-info-text font-label text-label-sm">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="M12 16v-4"></path>
+<path d="M12 8h.01"></path></svg>
+<span>Panduan Tanda Awal</span>
+</span>
+<h2 class="font-headline text-headline-md text-primary-dark text-balance">Tanda Awal pada Anak yang Sering Ditemui Orang Tua</h2>
+<p class="font-body text-body-md text-text-muted text-pretty">Centang hal-hal yang sesuai dengan keseharian anak Anda untuk membantu diskusi awal bersama terapis kami.</p>
+<div class="p-gutter-md rounded-xl bg-service-parent-ed flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<p class="font-label text-label-sm text-on-service-parent-ed">Catatan: Daftar ini bukan diagnosis medis, melainkan panduan awal untuk berkonsultasi dengan tenaga profesional.</p>
+</div>
+</div>
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Belum merespons saat dipanggil namanya atau kontak mata masih terbatas</span>
+</label>
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Kosakata belum sesuai usia atau kesulitan menyampaikan keinginan dengan kata</span>
+</label>
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Terlihat sangat sensitif terhadap suara bising, tekstur makanan, atau sentuhan</span>
+</label>
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Sering tampak mencari gerakan berlebih (melompat, berputar) atau mudah jatuh</span>
+</label>
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Kesulitan memegang sendok, krayon, mengancingkan baju, atau aktivitas jari lainnya</span>
+</label>
+<label class="flex items-start gap-gutter-sm p-gutter-md rounded-xl border border-border-subtle hover:bg-primary-soft/40 cursor-pointer transition duration-state-change">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" type="checkbox"/>
+<span class="font-body text-body-sm text-text-primary">Mudah kewalahan atau tantrum lama saat menghadapi perubahan rutinitas harian</span>
+</label>
+</div>
+</div>
+</section>
+<!-- 9. Testimonials Slider -->
+
+&lt;!-- TESTIMONI DINONAKTIFKAN: isi dengan testimoni ASLI + izin tertulis orang tua, lalu hapus atribut hidden --&gt;
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" data-testimoni="" hidden="">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+<div>
+<span class="font-label text-label-md text-primary">Cerita Orang Tua</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs">Kepercayaan Keluarga Bersama RTC CARE</h2>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<button aria-label="Testimoni sebelumnya" class="w-11 h-11 rounded-full bg-surface border border-border-subtle text-primary-dark flex items-center justify-center hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="testi-prev" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+<button aria-label="Testimoni berikutnya" class="w-11 h-11 rounded-full bg-surface border border-border-subtle text-primary-dark flex items-center justify-center hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="testi-next" type="button">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" id="testimonial-grid">
+<article class="bg-surface rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<span class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-status-success-bg text-status-success-text font-label text-label-sm">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="m16 9-5.5 5.5L8 12"></path></svg>
+<span>Orang Tua Terapi Wicara</span>
+</span>
+<p class="font-body text-body-lg text-text-primary text-pretty">"Awalnya saya cemas sekali karena Rayyan di usia 3 tahun baru bisa beberapa kata. Terapis di RTC CARE sangat sabar menjelaskan progresnya setiap minggu. Sekarang Rayyan sudah lancar bercerita tentang harinya."</p>
+</div>
+<div class="flex items-center justify-between pt-gutter-md border-t border-border-subtle">
+<div>
+<p class="font-headline text-title-md text-text-primary">Bunda Nadia Pratama</p>
+<p class="font-body text-body-sm text-text-muted">Orang tua dari Rayyan (4 tahun)</p>
+</div>
+</div>
+</article>
+<article class="bg-surface rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] flex flex-col justify-between gap-gutter-lg">
+<div class="flex flex-col gap-gutter-md">
+<span class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-service-sensory text-on-service-sensory font-label text-label-sm">
+<svg aria-hidden="true" class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+<path d="M20 2v4"></path>
+<path d="M22 4h-4"></path>
+<circle cx="4" cy="20" r="2"></circle></svg>
+<span>Orang Tua Sensori Integrasi</span>
+</span>
+<p class="font-body text-body-lg text-text-primary text-pretty">"Ruangannya tenang dan bersih. Anak kami yang dulu takut suara keras dan sulit duduk fokus, sekarang justru selalu menanti jadwal main ayunan bersama kakaknya di klinik."</p>
+</div>
+<div class="flex items-center justify-between pt-gutter-md border-t border-border-subtle">
+<div>
+<p class="font-headline text-title-md text-text-primary">Ayah Hendra Wijaya</p>
+<p class="font-body text-body-sm text-text-muted">Orang tua dari Kira (5 tahun)</p>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 10. Bento Gallery with Filter, Skeleton Demo & Empty State -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" id="galeri">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+<div>
+<span class="font-label text-label-md text-primary">Suasana Klinik</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs">Ruang Tumbuh yang Hangat &amp; Terjaga</h2>
+</div>
+<div aria-label="Filter galeri klinik" class="flex flex-wrap items-center gap-gutter-sm" role="tablist">
+<button class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" data-gallery-filter="all" type="button">Semua</button>
+<button class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-text-primary hover:bg-primary-soft font-label text-label-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" data-gallery-filter="ruang" type="button">Ruang Terapi</button>
+<button class="gallery-tab px-gutter-md py-gutter-xs rounded-full bg-surface border border-border-subtle text-text-primary hover:bg-primary-soft font-label text-label-md focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" data-gallery-filter="sesi" type="button">Sesi Anak</button>
+</div>
+</div>
+<!-- Loaded Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md" id="gallery-bento">
+<div class="md:col-span-6 gallery-item" data-category="ruang">
+<img alt="" class="w-full h-72 object-cover rounded-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Ruang bermain sensorik yang tenang" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+<div class="md:col-span-3 gallery-item" data-category="sesi">
+<img alt="" class="w-full h-72 object-cover rounded-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Sesi Terapi Wicara interaktif" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+<div class="md:col-span-3 gallery-item" data-category="sesi">
+<img alt="" class="w-full h-72 object-cover rounded-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]" data-alt-final="Sesi Sensori Integrasi" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+</div>
+</div>
+<!-- Skeleton Loading State (Hidden by default, toggleable) -->
+</section>
+<!-- 11. FAQ Accordion + Mint "Butuh informasi?" Card -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+<div>
+<span class="font-label text-label-md text-primary">Pertanyaan Umum</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs">Pertanyaan yang Sering Diajukan</h2>
+</div>
+<div class="flex flex-col gap-gutter-md">
+<details class="group bg-surface rounded-xl border border-border-subtle shadow-[0_8px_24px_rgba(19,78,74,0.10)] overflow-hidden" name="faq-home" open="">
+<summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-md text-text-primary hover:bg-primary-soft/50 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring">
+<span>Apakah perlu rujukan dokter sebelum datang ke RTC CARE?</span>
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 transition-transform duration-card-hover group-open:rotate-180" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg>
+</summary>
+<div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+<p class="font-body text-body-md text-text-muted">Tidak wajib. Anda dapat langsung menjadwalkan sesi asesmen awal. Jika sudah memiliki catatan atau rujukan dari dokter atau psikolog, silakan dibawa saat kunjungan.</p>
+</div>
+</details>
+<details class="group bg-surface rounded-xl border border-border-subtle shadow-[0_8px_24px_rgba(19,78,74,0.10)] overflow-hidden" name="faq-home">
+<summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-md text-text-primary hover:bg-primary-soft/50 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring">
+<span>Berapa lama durasi satu sesi terapi dan apakah keluarga bisa ikut?</span>
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 transition-transform duration-card-hover group-open:rotate-180" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg>
+</summary>
+<div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+<p class="font-body text-body-md text-text-muted">Satu sesi terapi berlangsung 45 menit. Untuk pasien anak, orang tua dapat mendampingi pada kunjungan awal agar anak merasa nyaman.</p>
+</div>
+</details>
+<details class="group bg-surface rounded-xl border border-border-subtle shadow-[0_8px_24px_rgba(19,78,74,0.10)] overflow-hidden" name="faq-home">
+<summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-md text-text-primary hover:bg-primary-soft/50 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring">
+<span>Siapa saja yang dapat mengikuti terapi di RTC CARE?</span>
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 transition-transform duration-card-hover group-open:rotate-180" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg>
+</summary>
+<div class="px-gutter-lg pb-gutter-lg pt-gutter-xs">
+<p class="font-body text-body-md text-text-muted">Kami melayani pasien anak dan dewasa. Semakin dini penanganan dimulai, semakin besar peluang kemampuan komunikasi dan motorik berkembang optimal.</p>
+</div>
+</details>
+</div>
+</div>
+<!-- Mint "Butuh informasi?" Card -->
+<aside class="lg:col-span-4 bg-primary-soft rounded-2xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] flex flex-col gap-gutter-md">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center text-primary">
+<svg aria-hidden="true" class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+<path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"></path>
+<path d="M12 17h.01"></path></svg>
+</div>
+<h3 class="font-headline text-headline-sm text-on-primary-soft">Butuh informasi lebih lanjut?</h3>
+<p class="font-body text-body-md text-text-muted">Masih ragu layanan mana yang sesuai untuk buah hati Anda? Tim admin klinis kami siap membantu menjawab pertanyaan Anda dengan ramah.</p>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[48px] px-gutter-lg rounded-full bg-whatsapp text-on-whatsapp font-headline hover:opacity-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" data-wa="" href="#" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span>Tanya via WhatsApp</span>
+</a>
+</aside>
+</div>
+</section>
+<!-- 12. Photo CTA Banner -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop">
+<div class="relative rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(19,78,74,0.10)] min-h-[340px] flex items-center">
+<img alt="" class="absolute inset-0 w-full h-full object-cover" data-alt-final="Ibu dan anak memasuki klinik RTC CARE dengan senyum" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<div aria-hidden="true" class="absolute inset-0 bg-primary-dark/75"></div>
+<div class="relative z-10 p-gutter-xl lg:p-gutter-2xl max-w-2xl flex flex-col gap-gutter-md text-on-primary-dark">
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary-dark text-balance">Mulai Langkah Pertama Hari Ini</h2>
+<p class="font-body text-body-lg text-primary-soft text-pretty">Tidak perlu menunggu sempurna untuk berkonsultasi. Kami siap berjalan bersama Anda dan keluarga.</p>
+<div class="pt-gutter-xs">
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[52px] px-gutter-xl rounded-full bg-accent text-on-accent font-headline hover:opacity-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" href="#kontak">
+<span>Buat Janji Temu</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 13. Contact & Appointment Form -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" id="kontak">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<!-- Info Card Left -->
+<div class="lg:col-span-5 bg-surface rounded-2xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)] flex flex-col gap-gutter-lg">
+<div>
+<span class="font-label text-label-md text-primary">Lokasi &amp; Jadwal</span>
+<h2 class="font-headline text-headline-md text-primary-dark mt-gutter-xs">Kunjungi Klinik RTC CARE</h2>
+</div>
+<!-- Clean Clinic Map Card -->
+<div class="rounded-xl bg-primary-soft p-gutter-lg flex flex-col gap-gutter-sm">
+<div class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+<circle cx="12" cy="10" r="3"></circle></svg>
+<div>
+<p class="font-headline text-title-md text-on-primary-soft" data-cfg="alamat"></p>
+<p class="font-body text-body-sm text-text-muted" data-cfg="fasilitas"></p>
+</div>
+</div>
+<a class="self-start inline-flex items-center gap-gutter-xs font-headline text-label-md text-primary hover:text-primary-dark mt-gutter-xs focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" data-map="" href="#" rel="noopener" target="_blank">
+<span>Buka Peta Lokasi</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path>
+<path d="M10 14 21 3"></path>
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+</a>
+</div>
+<div class="flex flex-col gap-gutter-md">
+<div class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<path d="M12 6v6l4 2"></path></svg>
+<div>
+<p class="font-headline text-label-lg text-text-primary">Jam Operasional</p>
+<p class="font-body text-body-sm text-text-muted" data-cfg="jamKerja"></p>
+<p class="font-body text-body-sm text-text-muted" data-cfg="jamLibur"></p>
+</div>
+</div>
+<div class="flex items-start gap-gutter-sm">
+<svg aria-hidden="true" class="w-5 h-5 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+<div>
+<p class="font-headline text-label-lg text-text-primary">WhatsApp Klinik</p>
+<p class="font-body text-body-sm text-text-muted" data-cfg="waTampil"></p>
+</div>
+</div>
+</div>
+<a class="inline-flex items-center justify-center gap-gutter-sm h-[48px] px-gutter-lg rounded-full bg-whatsapp text-on-whatsapp font-headline hover:opacity-95 transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" data-wa="" href="#" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span>Chat Langsung via WhatsApp</span>
+</a>
+</div>
+<!-- White Appointment Form Card Right -->
+<div class="lg:col-span-7 bg-surface rounded-2xl p-gutter-xl shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<div class="mb-gutter-lg">
+<h3 class="font-headline text-headline-md text-primary-dark">Formulir Buat Janji Temu</h3>
+<p class="font-body text-body-md text-text-muted mt-1">Isi data singkat di bawah ini, admin kami akan mengonfirmasi jadwal via WhatsApp dalam 1x24 jam.</p>
+</div>
+<form class="flex flex-col gap-gutter-md" id="appointment-form" novalidate=""><div aria-hidden="true" style="position:absolute;left:-9999px"><label>Jangan diisi<input autocomplete="off" id="field-website" name="website" tabindex="-1" type="text"/></label></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Nama Pendaftar</span>
+<input autocomplete="name" class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-parent" placeholder="Contoh: Ibu Rina Sari" required="" type="text"/>
+<span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-danger" hidden="" id="err-parent" role="alert">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span>Nama pendaftar wajib diisi</span>
+</span>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Nomor WhatsApp</span>
+<input autocomplete="tel" class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-wa" inputmode="numeric" placeholder="0812-3456-7890" required="" type="tel"/>
+<span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-danger" hidden="" id="err-wa" role="alert">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span>Masukkan nomor WhatsApp yang valid</span>
+</span>
+</label>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Nama Pasien (opsional)</span>
+<input class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-child" placeholder="Contoh: nama panggilan pasien" type="text"/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Usia Pasien</span>
+<input class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-age" placeholder="Contoh: 5 tahun" type="text"/>
+</label>
+</div>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Kategori Pasien</span>
+<select class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-category">
+
+
+
+
+<option value="anak">Anak</option><option value="dewasa">Dewasa</option></select>
+</label><label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Kebutuhan Terapi</span>
+<select class="w-full h-12 px-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-need">
+<option value="asesmen">Asesmen &amp; Konsultasi Awal</option>
+<option value="tw">Terapi Wicara (TW)</option>
+<option value="si">Sensori Integrasi (SI)</option>
+<option value="ot">Okupasi Terapi (OT)</option>
+</select>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-text-primary">Pesan atau Cerita Singkat</span>
+<textarea class="w-full p-gutter-md rounded-DEFAULT border border-border-subtle bg-surface text-body-md text-text-primary placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-focus-ring" id="field-message" placeholder="Ceritakan singkat kondisi atau hal yang ingin dikonsultasikan..." rows="3"></textarea>
+</label>
+<label class="flex items-start gap-gutter-sm cursor-pointer">
+<input class="mt-1 rounded-sm border-border-subtle text-primary focus:ring-focus-ring" id="field-privacy" required="" type="checkbox"/>
+<span class="font-body text-body-sm text-text-muted">Saya menyetujui data ini digunakan oleh tim RTC CARE untuk keperluan penjadwalan konsultasi secara rahasia.</span>
+</label>
+<span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-danger" hidden="" id="err-privacy" role="alert">
+<svg aria-hidden="true" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span>Mohon centang persetujuan privasi terlebih dahulu</span>
+</span>
+<div class="pt-gutter-xs">
+<button class="inline-flex items-center justify-center gap-gutter-sm h-[52px] px-gutter-xl rounded-full bg-primary text-on-primary font-headline hover:bg-primary-dark transition duration-state-change focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" id="submit-btn" type="submit">
+<span>Kirim</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path>
+<path d="M20.7 3.3 9.34 14.66"></path></svg>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- 14. Articles Section (3 Cards with Service Pastel Category Pills) -->
+<section class="max-w-[1280px] mx-auto px-gutter-lg pb-section-mobile lg:pb-section-desktop" id="artikel">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+<div>
+<span class="font-label text-label-md text-primary">Edukasi Keluarga</span>
+<h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-dark mt-gutter-xs">Artikel Edukasi Terapi</h2>
+</div>
+<a class="inline-flex items-center gap-gutter-xs font-headline text-label-lg text-primary hover:text-primary-dark focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring rounded-sm" href="#artikel">
+<span>Lihat Semua Artikel</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+<a class="h-full bg-surface rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" href="#artikel">
+<img alt="" class="w-full h-48 object-cover" data-alt-final="Ibu membacakan buku cerita untuk anak" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+<span class="self-start px-3 py-1 rounded-full bg-service-speech text-on-service-speech font-label text-label-sm">Terapi Wicara</span>
+<h3 class="font-headline text-title-md text-text-primary">5 Kebiasaan Membaca yang Memancing Anak Berbicara</h3>
+<p class="font-body text-body-sm text-text-muted">Cara sederhana mengajak anak menunjuk gambar dan meniru bunyi tanpa terasa seperti ujian.</p>
+</div>
+</a>
+<a class="h-full bg-surface rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" href="#artikel">
+<img alt="" class="w-full h-48 object-cover" data-alt-final="Anak bermain balok kayu taktil" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+<span class="self-start px-3 py-1 rounded-full bg-service-sensory text-on-service-sensory font-label text-label-sm">Sensori Integrasi</span>
+<h3 class="font-headline text-title-md text-text-primary">Mengenal Kebutuhan Sensorik Anak di Rumah</h3>
+<p class="font-body text-body-sm text-text-muted">Mengapa sebagian anak suka melompat di sofa sementara yang lain menghindari tekstur tertentu.</p>
+</div>
+</a>
+<a class="h-full bg-surface rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(19,78,74,0.10)] hover:-translate-y-1 transition-transform duration-card-hover ease-card-hover flex flex-col focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus-ring" href="#artikel">
+<img alt="" class="w-full h-48 object-cover" data-alt-final="Anak menggambar dengan krayon tebal" data-ganti-foto="" decoding="async" loading="lazy" src="assets/foto-placeholder.svg"/>
+<div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+<span class="self-start px-3 py-1 rounded-full bg-service-occupational text-on-service-occupational font-label text-label-sm">Okupasi Terapi</span>
+<h3 class="font-headline text-title-md text-text-primary">Permainan Menyenangkan untuk Menguatkan Jari Anak</h3>
+<p class="font-body text-body-sm text-text-muted">Aktivitas bermain playdough dan menjepit benda kecil sebelum anak belajar menulis.</p>
+</div>
+</a>
+</div>
+</section>
+</main>
+<!-- 15. Footer (#134E4A with giant semi-transparent wordmark & Portal Staf link) -->
+<footer class="bg-primary-dark text-on-primary-dark pt-gutter-2xl pb-gutter-xl overflow-hidden">
+<div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+<div class="md:col-span-5 flex flex-col gap-gutter-md">
+<div class="inline-flex items-center gap-gutter-sm">
+<span class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path>
+<path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path>
+<path d="M5 21h14"></path></svg>
+</span>
+<span class="font-headline text-headline-sm text-on-primary-dark">RTC CARE</span>
+</div>
+<p class="font-body text-body-md text-primary-soft max-w-sm">Klinik terapi anak &amp; dewasa dengan layanan Terapi Wicara, Sensori Integrasi, dan Okupasi Terapi.</p>
+</div>
+<div class="md:col-span-3 flex flex-col gap-gutter-sm">
+<h3 class="font-headline text-label-lg text-on-primary-dark">Menu</h3>
+<a class="font-body text-body-sm text-primary-soft hover:text-on-primary-dark" href="#tentang">Tentang Kami</a>
+<a class="font-body text-body-sm text-primary-soft hover:text-on-primary-dark" href="#layanan">Layanan Terapi</a>
+<a class="font-body text-body-sm text-primary-soft hover:text-on-primary-dark" href="#galeri">Galeri Klinik</a>
+<a class="font-body text-body-sm text-primary-soft hover:text-on-primary-dark" href="#artikel">Artikel Edukasi</a>
+</div>
+<div class="md:col-span-4 flex flex-col gap-gutter-sm">
+<h3 class="font-headline text-label-lg text-on-primary-dark">Kontak</h3>
+<p class="font-body text-body-sm text-primary-soft" data-cfg="alamat"></p>
+<p class="font-body text-body-sm text-primary-soft">WhatsApp: +62 812-8890-4411</p>
+<p class="font-body text-body-sm text-primary-soft" data-cfg="jamKerja"></p>
+</div>
+</div>
+<!-- Giant Semi-Transparent Wordmark -->
+<div aria-hidden="true" class="select-none pointer-events-none py-gutter-sm">
+<p class="font-display font-extrabold text-display-lg text-on-primary-dark/15 tracking-tight leading-none text-center">RTC CARE</p>
+</div>
+<div class="pt-gutter-lg border-t border-on-primary-dark/15 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+<p class="font-body text-body-sm text-primary-soft">© 2026 RTC CARE. Seluruh hak cipta dilindungi.</p>
+<a class="font-label text-label-sm text-primary-soft/80 hover:text-on-primary-dark underline underline-offset-4" data-portal="" href="#" rel="noopener" target="_blank">Portal Staf</a>
+</div>
+</div>
+</footer>
+<!-- Mobile Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-surface border-t border-border-subtle px-gutter-md py-gutter-sm flex items-center gap-gutter-sm shadow-[0_8px_24px_rgba(19,78,74,0.10)]">
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-11 rounded-full bg-accent text-on-accent font-headline text-label-md" href="#kontak">
+<span>Buat Janji Temu</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path>
+<path d="m12 5 7 7-7 7"></path></svg>
+</a>
+<a class="flex-1 inline-flex items-center justify-center gap-gutter-xs h-11 rounded-full bg-whatsapp text-on-whatsapp font-headline text-label-md" data-wa="" href="#" rel="noopener" target="_blank">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span>WhatsApp</span>
+</a>
+</div>
+</body></html>
